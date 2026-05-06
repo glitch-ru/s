@@ -1,16 +1,45 @@
-/* Общие переменные */
+/* Fonts */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,400;0,700&display=swap');
+
+/* If you have the Proto Grotesk Bold font file, place it in /fonts/ProtoGrotesk-Bold.woff2
+   The @font-face below references that path. If you will provide a different filename or path,
+   update the src URLs accordingly. */
+@font-face{
+  font-family: 'Proto Grotesk';
+  src: url('fonts/ProtoGrotesk-Bold.woff2') format('woff2'),
+       url('fonts/ProtoGrotesk-Bold.woff') format('woff');
+  font-weight:700;
+  font-style:normal;
+  font-display:swap;
+}
+
 :root{
   --max-width:1100px;
-  --accent:#0b3d91; /* синий акцент */
+  --accent:#0b3d91;
   --text:#1b1b1b;
   --muted:#6b6b6b;
   --bg:#ffffff;
+
+  /* Proto Grotesk sizes (px / line-height) */
+  --pg-xs:22.5px; --pg-xs-lh:24px;
+  --pg-s:28px;   --pg-s-lh:30px;
+  --pg-m:34px;   --pg-m-lh:36px;
+  --pg-l:40px;   --pg-l-lh:42px;
+  --pg-xl:46px;  --pg-xl-lh:48px;
+  --pg-2xl:52px; --pg-2xl-lh:54px;
+
+  /* body font sizes */
+  --body-size:15.5px; --body-lh:24px;
+  --body-size-desktop:17.2px;
 }
+
 *{box-sizing:border-box}
 html,body{height:100%}
 body{
   margin:0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  font-family: "IBM Plex Serif", Georgia, serif;
+  font-size:var(--body-size);
+  line-height:var(--body-lh);
   color:var(--text);
   background:var(--bg);
   -webkit-font-smoothing:antialiased;
@@ -20,22 +49,46 @@ body{
 /* Header */
 .site-header{background:#fff;border-bottom:1px solid #eee}
 .header-inner{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
-.logo{font-weight:700;color:var(--accent);text-decoration:none;font-size:20px}
+.logo{font-family:'Proto Grotesk';font-weight:700;color:var(--accent);text-decoration:none;font-size:20px}
 .main-nav a{margin-left:18px;color:var(--text);text-decoration:none;font-weight:600}
+
+/* Headings using Proto Grotesk Bold */
+h1,h2,h3,h4,h5{
+  font-family: 'Proto Grotesk', "IBM Plex Serif", Georgia, serif;
+  font-weight:700;
+  margin:0 0 12px;
+  color:var(--text);
+}
+
+h1{
+  /* explicit sizes requested: 28px on mobile, 48px on desktop >=912px */
+  font-size:28px;
+  line-height:var(--pg-s-lh);
+}
+
+h2{font-size:var(--pg-m);line-height:var(--pg-m-lh)}
+h3{font-size:var(--pg-s);line-height:var(--pg-s-lh)}
+h4{font-size:var(--pg-xs);line-height:var(--pg-xs-lh)}
+
+/* Increase body size on desktop */
+@media (min-width:912px){
+  body{font-size:var(--body-size-desktop)}
+  h1{font-size:48px;line-height:48px}
+}
 
 /* Hero */
 .hero{background:linear-gradient(180deg, rgba(11,61,145,0.95), rgba(11,61,145,0.9));color:#fff;padding:64px 0}
 .hero-inner{max-width:900px}
-.hero h1{margin:0 0 12px;font-size:36px}
-.hero p{margin:0;color:rgba(255,255,255,0.9)}
+.hero h1{margin:0 0 12px}
+.hero p{margin:0;color:rgba(255,255,255,0.9);font-size:1rem}
 
 /* Cards */
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;padding:40px 0}
 .card{background:#fff;border:1px solid #eee;border-radius:8px;overflow:hidden;box-shadow:0 6px 18px rgba(11,61,145,0.06)}
 .card img{width:100%;height:200px;object-fit:cover;display:block}
 .card-body{padding:18px}
-.card-body h2{margin:0 0 8px;font-size:20px}
-.card-body p{margin:0 0 14px;color:var(--muted)}
+.card-body h2{margin:0 0 8px;font-size:var(--pg-m)}
+.card-body p{margin:0 0 14px;color:var(--muted);font-size:1rem}
 .btn{display:inline-block;padding:10px 16px;border-radius:6px;text-decoration:none;font-weight:700}
 .btn.read{background:var(--accent);color:#fff}
 
